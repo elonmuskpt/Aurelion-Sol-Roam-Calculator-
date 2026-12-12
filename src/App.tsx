@@ -9,6 +9,7 @@ const load = <T,>(k: string, d: T): T => {
   try { const v = localStorage.getItem(k); return v ? { ...d, ...JSON.parse(v) } : d; } catch { return d; }
 };
 const loadList = (): Entry[] => { try { return JSON.parse(localStorage.getItem('asol-history') || '[]'); } catch { return []; } };
+const store = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
 const sign = (v: number) => (v > 0 ? `+${v}` : `${v}`);
 const cls = (v: number) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
 
@@ -50,9 +51,9 @@ export default function App() {
   const [editing, setEditing] = useState<string | null>(null);
   const [showCfg, setShowCfg] = useState(false);
 
-  useEffect(() => localStorage.setItem('asol-input', JSON.stringify(input)), [input]);
-  useEffect(() => localStorage.setItem('asol-config', JSON.stringify(config)), [config]);
-  useEffect(() => localStorage.setItem('asol-history', JSON.stringify(history)), [history]);
+  useEffect(() => store('asol-input', input), [input]);
+  useEffect(() => store('asol-config', config), [config]);
+  useEffect(() => store('asol-history', history), [history]);
 
   const g = calcGold(input, config), x = calcXp(input, config), s = calcStardust(input, config);
 
